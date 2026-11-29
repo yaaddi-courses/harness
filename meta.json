@@ -90,5 +90,6 @@
     "Pipeline Notifications and Observability",
     "Common Harness Anti-Patterns and Best Practices",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "harness.yaaddi"
 }
