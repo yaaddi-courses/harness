@@ -90,12 +90,12 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 89,13,select_blank,exercise,85,A reused cache avoids a repeated ___.,test run|deployment|download,2,,,A cached dependency skips the download. Testing and deployment still run.
 90,13,multiple_choice,exercise,85,"Without Cache Intelligence, builds are often:",Slower|Safer|Cheaper,0,,,"Dependencies are fetched again, so builds are slower, and neither safer nor cheaper."
 91,13,true_false,exercise,85,Cache Intelligence works automatically once enabled.,,true,,,It requires little manual cache management.
-92,14,multiple_choice,main,,A Service in Harness CD defines:,The target|The schedule|The application,2,,,"A Service describes the application and its artifact. The target comes from environment settings, and a trigger sets the schedule."
+92,14,multiple_choice,main,,A Service in Harness CD defines:,The target|The schedule|The application,2,,,"A Service describes the application and its artifact; an Infrastructure Definition sets the target cluster or VM, and a trigger sets the schedule."
 93,14,true_false,preview,92,A Service defines what gets deployed.,,true,,,"Environment defines where, and Infrastructure Definition defines the exact target."
 94,14,true_false,exercise,92,An Environment can represent staging or prod.,,true,,,Environments group deploy targets logically.
 95,14,multiple_choice,exercise,92,An Infrastructure Definition specifies the:,App version|Team member|Target cluster/VM,2,,,"It names the target cluster or VM. The app version comes from the Service, not from a team member."
 96,14,match_pairs,exercise,92,Match CD concept to its role.,Service↔what|Environment↔where|Infrastructure Definition↔exact target,,,,"Services define *what* is deployed, Environments specify *where* it should run in your lifecycle, and Infrastructure Definitions pinpoint the exact physical or logical deployment *target*."
-97,14,select_blank,exercise,92,Real users are normally served by ___.,production|the codebase|a Delegate,1,,,"Production serves real users. A codebase holds source files, and a Delegate runs pipeline tasks."
+97,14,select_blank,exercise,92,An Environment serving real users is ___.,production|staging|a Delegate,0,,,"A production Environment serves real users. Staging is for pre-release testing, and a Delegate runs pipeline tasks."
 98,14,multiple_choice,exercise,92,Reusing one Service across environments is:,Forbidden|Deprecated|Common,2,,,It is common: one Service deploys to many Environments. It is neither forbidden nor deprecated.
 99,15,multiple_choice,main,,Testing a new version on some traffic is:,Canary|Rolling|Blue-green,0,,,"Canary tries some traffic first. Rolling swaps instances gradually, and blue-green switches all traffic at once."
 100,15,true_false,preview,99,A canary release sends new code to some traffic.,,true,,,Rolling replaces instances gradually; blue-green switches all traffic at once.
@@ -301,7 +301,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 300,5,multiple_choice,exercise,240,Which one is a SaaS example?,Hosted webmail|Desktop game|Your server,0,,,Hosted webmail runs at the provider. A desktop game or your server runs with you.
 301,5,true_false,exercise,240,A SaaS provider handles upgrades.,,true,,,The provider runs and updates the software.
 302,26,multiple_choice,exercise,176,What does an STO SAST scan read?,Running app|Cloud bill|Source code,2,,,"SAST reads source code. DAST probes the running app, and neither reads cloud bills."
-303,26,multiple_choice,exercise,176,A DAST scan needs an app that is:,Running|Only compiled|Switched off,0,,,DAST probes a running app. A compiled or switched-off app cannot answer.
+303,26,multiple_choice,exercise,176,An STO DAST scan needs an app that is:,Running|Only compiled|Switched off,0,,,DAST probes a running app. A compiled or switched-off app cannot answer.
 304,30,multi_select,exercise,204,Which are DORA metrics?,Lead time|Deployment frequency|Fail rate|Test count,0|1|2,,,"DORA tracks five: these three, failed deployment recovery time, and deployment rework rate."
 305,30,multiple_choice,exercise,204,DORA's newest metric is deployment ___ rate.,approval|cache|rework,2,,,"The fifth is deployment rework rate, not an approval rate or a cache rate."
 306,11,true_false,preview,307,Connectors use stored secrets.,,true,,,"Connectors, secrets, Delegates and selectors work together."
