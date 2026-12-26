@@ -1,9 +1,9 @@
 # Approvals, rollbacks and continuous verification
 
-**Covers:** approval, rollback, health check, Continuous Verification
+**Covers:** approval, rollback, health check, Continuous Verification, metrics, logs, baseline, Slack
 
 ## Safety nets for a deployment {#overview}
-Automation is fast, and fast mistakes are expensive. Think about what you would want on release day: a person who can say "go" at the right moment, a machine that can tell when something is wrong, and a way back to the last good state. Those are three mechanisms, and each one adds safety without taking away the speed. Let's look at them one at a time, and then at how they work together.
+Automation is fast, and fast mistakes are expensive. On release day you want a person to say "go", a machine to spot trouble and a way back. Each adds safety and keeps the speed. Let's look at them one at a time, and then at how they work together.
 
 ## approval {#approval}
 An approval is a pipeline step that pauses the run until a specific person or group says "go". The approvers can be named users, user groups or people in an external system such as Jira or ServiceNow. The step shows them what is about to happen, and they approve or reject it, with a comment.
@@ -25,31 +25,59 @@ A rollback returns a deployment to its last known-good version. A person can tri
 
 Plan for it in advance, because some changes cannot be undone. A database change that deletes a column cannot be reversed by redeploying old code. Make such changes in steps, adding first and removing later, so that both the old and the new code work with the data.
 
+## metrics {#metrics}
+An error rate of 0.5 percent or a response time of 200 milliseconds tells you little once. Collected every minute, such numbers show a trend, and a sudden step in the line is easy to spot after a release.
+
+## logs {#logs}
+Where a number says that something is wrong, the text a program writes often says why. A stack trace often points at the cause.
+
+## baseline {#baseline}
+To call a result bad you need something to compare it with. That reference can be the old version running beside the new one, or the same service in the minutes before the change.
+
+## Slack {#slack}
+Slack is a chat app where many teams already talk, so pipelines report to it.
+
 ## A worked example {#example}
-Here is a production deploy stage with all four parts:
+Here is a shortened production deploy stage with all four parts:
 
 ```yaml
 steps:
   - step:
       type: HarnessApproval
       name: Approve production release
+      identifier: approve
       spec:
         approvers:
           userGroups: [release_managers]
+          minimumCount: 1
         approverInputs: []
       timeout: 1h
   - step:
-      type: Deploy
+      type: K8sCanaryDeploy
       name: Canary 10 percent
+      identifier: canary
+      spec:
+        instanceSelection:
+          type: Percentage
+          spec:
+            percentage: 10
   - step:
       type: Verify
       name: Verify canary
+      identifier: verify
       spec:
         type: Canary
-        duration: 10m
+        monitoredService:
+          type: Default
+          spec: {}
+        spec:
+          sensitivity: MEDIUM
+          duration: 10m
   - step:
-      type: Deploy
+      type: K8sRollingDeploy
       name: Complete rollout
+      identifier: rollout
+      spec: {}
 failureStrategies:
   - onFailure:
       errors: [AllErrors]

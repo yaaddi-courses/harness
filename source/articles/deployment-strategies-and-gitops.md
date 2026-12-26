@@ -1,6 +1,6 @@
 # Deployment strategies and GitOps
 
-**Covers:** rolling, canary, blue-green, GitOps
+**Covers:** rolling, canary, blue-green, GitOps, drift, reconciles, DLC
 
 ## The same release, three levels of risk {#overview}
 Putting a new version live is the moment of greatest risk in software delivery. If the new code has a bug, every user may see it at once. Deployment strategies are ways to limit that damage. Each one trades speed, cost and simplicity against how much harm a bad release can do. GitOps adds a different idea: where the truth about what should be running is kept. Let's take the three strategies first.
@@ -13,17 +13,23 @@ It needs no extra capacity beyond a small margin, and the application stays up t
 ## canary {#canary}
 A canary deployment sends the new version to a small slice of real traffic first, such as 5 percent of users, and checks that all is well before sending more. The name comes from the canary that miners once took underground to warn them of bad air.
 
-If the canary's metrics look bad, such as more errors or slower responses, the release stops. Traffic goes back to the old version, so only a few users were affected. If the metrics look good, the share grows in steps, for example 5, 25 and then 100 percent. The cost is a more complex setup, a longer release, and the need for good measurements to decide.
+If the canary's numbers look bad, such as more errors or slower responses, the release stops. Traffic goes back to the old version, so only a few users were affected. If the numbers look good, the share grows in steps, for example 5, 25 and then 100 percent. The cost is a more complex setup, a longer release, and the need for good measurements to decide.
 
 ## blue-green {#blue-green}
-A blue-green deployment keeps two complete environments: the current one, say blue, and a new one, green. You deploy the new version to the idle green environment, test it there, and then switch all the traffic from blue to green at once. Blue remains available.
+A blue-green deployment keeps two complete environments: the current one, say blue, and a new one, green. You deploy the new version to the unused green environment, test it there, and then switch all the traffic from blue to green at once. Blue remains available.
 
 The main benefit is a fast and clean way back. If green has a problem, you switch the traffic back to blue within seconds. The costs are running two full environments at the same time, which is expensive, and the care needed with databases, because both versions share the same data.
 
 ## GitOps {#gitops}
 GitOps is a deployment approach in which a Git repository is the single source of truth for what should be running. An automatic agent keeps making the real system match it. To change production, you change a file in Git and have the change reviewed and merged. You do not click a button or run a command on a server.
 
-The benefits are a full history of every change, easy reviews, and a way back by reverting a commit. It also detects drift. If someone changes the system by hand, the agent notices that it no longer matches Git and corrects it. Harness supports it with a GitOps module built around the Argo CD project.
+The benefits are a full history of every change, easy reviews, and a way back by reverting a commit. It also detects drift. If someone changes the system by hand, the agent notices that it no longer matches Git and corrects it. Harness supports it with a GitOps module built around the Argo CD tool.
+
+## drift {#drift}
+Imagine that someone raises the number of copies of a service by hand during a busy night and tells nobody. The files still say 3, and the live system runs 6. That gap is drift. A GitOps agent notices it because it reconciles again and again: it reads what Git declares, reads what is running, and changes the running side until the two agree.
+
+## DLC {#dlc}
+The development lifecycle runs from an idea through design, code, test and release to daily operation. Deployment sits near its end, where a mistake reaches users most directly.
 
 ## A worked example {#example}
 A service has 10 instances and 10,000 requests per minute. Let's compare how each strategy exposes users to a faulty release.
@@ -55,5 +61,5 @@ A common slip is to choose a canary without the measurements to judge it. If nob
 ## Key points {#key-points}
 - Rolling replaces instances in batches. Canary tests a small share of traffic first. Blue-green switches between two complete environments.
 - Each trades speed, cost and safety differently.
-- Always decide with real metrics, and design changes so that two versions can coexist.
+- Always decide with real measurements, and design changes so that two versions can coexist.
 - GitOps makes Git the source of truth, and an agent keeps the real system matching it.

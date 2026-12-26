@@ -1,6 +1,6 @@
 # Governance, policy as code and access control
 
-**Covers:** governance, OPA, Policy as Code, RBAC
+**Covers:** governance, OPA, Policy as Code, RBAC, Open Policy Agent, policy, policies, Account
 
 ## Freedom with guard rails {#overview}
 When many teams can create and run pipelines, someone has to make sure the company's rules are followed: production deploys need an approval, only approved images are used, and nobody deploys on a Friday evening. Relying on every team to remember is not enough. Harness gives you two controls for this. One checks pipelines automatically against written rules. The other decides who is allowed to do what.
@@ -23,6 +23,12 @@ RBAC, or role-based access control, is a permissions system in which the roles a
 
 It keeps permissions manageable. When a person changes teams, you change their group, and their rights follow. The guiding rule is least privilege: give each person only what they need.
 
+## policy {#policy}
+"Production releases need a second person" is a rule people can forget. Once it is written so that a machine can test it, it becomes a policy that is applied the same way to every team. Related policies are grouped into sets and attached to the events that should be checked.
+
+## Account {#account}
+The account is the outermost scope. It holds organizations, and each organization holds projects. A role granted at this level reaches everything below it, so grant it to few people.
+
 ## A worked example {#example}
 Suppose a company wants to enforce that every production deployment has an approval step.
 
@@ -34,7 +40,7 @@ package pipeline
 deny[msg] {
     stage := input.pipeline.stages[_].stage
     stage.type == "Deployment"
-    stage.spec.environment.type == "Production"
+    stage.spec.infrastructure.environment.identifier == "production"
     not has_approval(stage)
     msg := sprintf("Stage '%s' deploys to production without an approval step", [stage.name])
 }

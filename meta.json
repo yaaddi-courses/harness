@@ -4,7 +4,7 @@
   "description": "The unified CI/CD platform — pipelines, delegates, deployment strategies, and the modules that go beyond just shipping code.",
   "image": "cover.png",
   "file": "harness.zip",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "tags": [
     "cicd",
     "harness",
@@ -52,6 +52,11 @@
       "version": "1.1.5",
       "date": "2026-11-14",
       "notes": "Haiku review fixes: corrected factual errors and cards that did not match what their lesson teaches."
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-25",
+      "notes": "Updated cards, glossary, pictures, and added Learn more articles."
     }
   ],
   "toc": [
@@ -79,12 +84,12 @@
     "Variables and Expressions",
     "Triggers: Automating Pipeline Runs",
     "Policy as Code (OPA Governance)",
-    "Feature Flags Module",
+    "Feature Management & Experimentation (FME)",
     "Security Testing Orchestration (STO)",
-    "Chaos Engineering Module",
-    "Cloud Cost Management (CCM)",
+    "Resilience Testing",
+    "Cloud & AI Cost Management (CCM)",
     "Internal Developer Portal (IDP)",
-    "Software Engineering Insights (SEI)",
+    "AI DLC Insights (formerly SEI)",
     "Harness Open Source vs. Harness Platform",
     "Projects, Organizations, and RBAC",
     "Pipeline Notifications and Observability",

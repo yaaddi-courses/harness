@@ -3,7 +3,7 @@
 **Covers:** Delegate, selector, connector, SaaS, Kubernetes, GitHub, API, IDs
 
 ## How a cloud platform reaches your private systems {#overview}
-Harness is offered as a service on the internet, but your code, your clusters and your servers usually sit inside your own private network, behind firewalls. The platform has to act on them, and you do not want to open those networks to the world. How can both be true? The answer is a small program that you run inside your network, plus saved connection details for each outside tool. Let's start with the words around it.
+Harness is offered as a service on the internet, but your code, your Kubernetes setups and your servers usually sit inside your own private network, behind firewalls. The platform has to act on them, and you do not want to open those networks to the world. How can both be true? The answer is a small program that you run inside your network, plus saved connection details for each outside tool. Let's start with the words around it.
 
 ## SaaS {#saas}
 SaaS, or software as a service, means that the software runs on the provider's own servers, and you use it over the internet instead of installing and operating it yourself. Harness's main product is offered this way. The provider handles upgrades and capacity, and you pay for use. The trade-off is that the control center is outside your network, which is why you need a component that can reach what is inside.
@@ -20,12 +20,12 @@ The important design feature is that the Delegate only makes outgoing connection
 A selector is a tag that you put on a Delegate, so that Harness can send a task to that particular Delegate. Suppose you have several Delegates, for example one for production and one for a lab. You use selectors to direct the work: a deployment to production uses the `prod` selector, so only the production Delegate takes the job. You can set selectors at the pipeline, stage or step level.
 
 ## connector {#connector}
-A connector is a saved, reusable object that stores the credentials and settings for reaching an outside system, such as GitHub, Docker Hub, a cloud account or a Kubernetes environment. You create it once, and any pipeline can refer to it by its name.
+A connector is a saved, reusable object that stores the credentials and settings for reaching an outside system, such as GitHub, Docker Hub, a cloud provider or a Kubernetes environment. You create it once, and any pipeline can refer to it by its name.
 
 That keeps passwords out of pipelines, and it centralizes changes. When a token expires, you update the connector in one place, and every pipeline that uses it keeps working. You can also set a connector to use a particular Delegate, which decides where the connection is made from.
 
 ## GitHub {#github}
-GitHub is a popular website for storing Git repositories, where teams review code and automate work. It is one of the most common sources of code for Harness. A GitHub connector lets a pipeline clone a repository, and lets Harness receive notifications of pushes and pull requests.
+GitHub is a popular website for storing Git repositories, where teams review code and automate work. It is one of the most common sources of code for Harness. A GitHub connector lets a pipeline clone your code, and lets Harness receive notifications of pushes and pull requests.
 
 ## API {#api}
 An API, or application programming interface, is an agreed way for one program to ask another for something. Connectors are built on APIs: the GitHub connector uses GitHub's API, with a token, to read code and report status. Harness also has its own API, so you can create and run pipelines from scripts.
@@ -39,7 +39,7 @@ Suppose a company wants a pipeline to build code from GitHub and deploy to a pri
 | Step | Action |
 |---|---|
 | 1 | Install a Delegate inside the private environment. It connects out to Harness and appears as healthy |
-| 2 | Create a GitHub connector with identifier `github_main`, using a token stored as a secret |
+| 2 | Create a GitHub connector with identifier `github_main`, using an encrypted token |
 | 3 | Create a Kubernetes connector `k8s_prod` that uses the Delegate's internal access |
 | 4 | Tag the production Delegate with the selector `prod` |
 | 5 | In the pipeline, refer to `github_main` and `k8s_prod`, and use the selector `prod` |

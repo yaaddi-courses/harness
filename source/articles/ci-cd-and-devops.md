@@ -1,6 +1,6 @@
 # CI/CD, DevOps and the problem a platform solves
 
-**Covers:** CI/CD, CD, DevOps, OS
+**Covers:** CI/CD, CD, DevOps, OS, CI, Git, toolchain
 
 ## Shipping software is an automated flow problem {#overview}
 Writing code is only the start of delivering it. Someone has to build the code, test it, package it and put it where users can reach it. Done by hand, each action is slow and easy to get wrong, and the whole job tends to be pushed into a big, stressful release day. A set of ideas and tools grew up to make this automatic and routine, and platforms such as Harness exist to run it. Let's begin with the ideas.
@@ -26,6 +26,15 @@ OS stands for operating system. It is the central layer of software that control
 
 ## The problem with stitching tools together {#problem}
 Teams that adopt CI/CD often start by collecting separate tools: one for builds, one for deployments, one for passwords and tokens, one for sign-offs, one for security scans. Each has its own settings, its own logins and its own way of describing an automated flow. The glue between them is scripts that nobody owns. Harness exists because of this problem. It offers the main parts as parts of one platform, so they share one model for automated flows, users, permissions, and passwords and tokens.
+
+## CI {#ci}
+The first half of the pair deserves its own look. Teams that practise it keep their branches short and merge at least daily, so two people rarely move far apart. A broken build is treated as urgent, because everyone else builds on top of it.
+
+## Git {#git}
+It saves your work as commits that you can compare, branch from and return to.
+
+## toolchain {#toolchain}
+An editor, a compiler, a test runner and a deployer form a toolchain. Each join can break.
 
 ## A worked example {#example}
 Let's compare how a team ships a web product with and without automation.

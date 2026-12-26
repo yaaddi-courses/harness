@@ -1,6 +1,6 @@
 # Pipelines, stages, steps and modules
 
-**Covers:** pipeline, stage, step, modules, Feature Flags
+**Covers:** pipeline, stage, step, modules, FME, runtime, IaCM, Worker Agents
 
 ## The structure of everything in Harness {#overview}
 Harness organizes work in layers, from the whole delivery process down to a single action. If you learn the layers early, the rest of the platform becomes much easier to read, because every screen and every file uses them. The platform itself is divided into modules, and each module is aimed at one job. Let's go from the outside in.
@@ -21,10 +21,19 @@ A step is the smallest unit of work in a pipeline: one specific action, such as 
 Harness has many built-in step types, such as running shell commands, building and pushing an image or sending a notification. You can also add steps from the community or write your own.
 
 ## modules {#modules}
-In Harness, modules are separate product areas, each built for one job, and they share the platform's common features such as users, permissions, passwords and pipelines. Examples include Continuous Integration (CI) for building and testing, Continuous Delivery (CD) for deploying, Feature Flags, and others for security, reliability, cost and the developer experience. You adopt the ones you need and add others later.
+In Harness, modules are separate product areas, each built for one job, and they share the platform's common features such as users, permissions, passwords and pipelines. Examples include Continuous Integration (CI) for building and testing, Continuous Delivery (CD) for deploying, Feature Management & Experimentation (FME), and others for security, reliability, cost and the developer experience. You adopt the ones you need and add others later.
 
-## Feature Flags {#feature-flags}
-Feature Flags is the module that lets you turn a piece of functionality on or off while the software is running, either for everyone or for a chosen subset of users, and without releasing new code. It separates deploying code from releasing a feature. The code can sit in production switched off, be turned on gradually, and be switched off again instantly if there is a problem.
+## FME (Feature Management & Experimentation) {#fme}
+Feature Management & Experimentation (FME) is the Harness module — evolved from Split and replacing the deprecated legacy Feature Flags module — that lets you turn a piece of functionality on or off while the software is running, either for everyone or for a chosen subset of users, and run experiments without releasing new code. It separates deploying code from releasing a feature. The code can sit in production switched off, be turned on gradually, and be switched off again instantly if there is a problem.
+
+## runtime {#runtime}
+Some things are decided when you write a pipeline, and others only when it runs. The second moment is the runtime. An input left open until then lets one definition serve many situations.
+
+## IaCM {#iacm}
+Servers, networks and databases can be described in files and created from them. Infrastructure as Code Management is the module for this work: it runs tools such as Terraform or OpenTofu inside pipelines, with reviews and approvals.
+
+## Worker Agents {#worker-agents}
+In June 2026 Harness introduced autonomous Worker Agents. A step that used to run a fixed script can instead run an AI agent that reasons about the task. The agent follows the same permissions, rules and audit trail as the rest of the pipeline.
 
 ## A worked example {#example}
 A small pipeline written as text shows the layers:
@@ -64,13 +73,13 @@ This layout mirrors the modules. The first stage uses the CI module, and the sec
 
 Now count the parts: 1 pipeline, 2 stages and 1 shown step. A real pipeline might have 3 stages and 20 steps. When a run fails at "Run unit tests", you know within seconds that the failure is in the Build stage, and which step caused it.
 
-A feature flag would sit beside this. The new checkout code is deployed in the Deploy stage with its flag off. After deployment, you switch the flag on for 5 percent of users, with no pipeline run at all.
+An FME switch would sit beside this. The new checkout code is deployed in the Deploy stage switched off. After deployment, you switch it on for 5 percent of users, with no pipeline run at all.
 
 ## A common mistake {#mistake}
-A common slip is to build one giant stage with 40 steps. When it fails, you have to read a long log, and nothing can be reused. Split it into stages with clear purposes. Another slip is to treat a feature flag as the same thing as a deployment. The flag decides who sees the feature, and the pipeline decides what code is running.
+A common slip is to build one giant stage with 40 steps. When it fails, you have to read a long log, and nothing can be reused. Split it into stages with clear purposes. Another slip is to treat a feature switch as the same thing as a deployment. The switch decides who sees the feature, and the pipeline decides what code is running.
 
 ## Key points {#key-points}
 - A pipeline is the whole workflow. It is made of stages, and each stage is made of steps.
 - Pipelines are defined as text, so you can store and review them like code.
-- Modules are product areas such as CI, CD and Feature Flags that share one platform.
-- A feature flag turns a feature on or off at runtime, separately from deploying code.
+- Modules are product areas such as CI, CD and FME that share one platform.
+- FME (replacing legacy Feature Flags) turns features on or off and runs experiments at runtime, separately from deploying code.
