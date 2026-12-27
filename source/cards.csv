@@ -253,15 +253,15 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 252,1,multiple_choice,exam,,Harness builds and ships code. Which type?,CI/CD platform|Code editor|Issue tracker,0,,,A CI/CD platform builds and ships. A code editor and issue tracker do neither.
 253,2,multiple_choice,exam,,Need just deployments? Harness lets you adopt:,Private fork|One module|Plugins,1,,,Adopt one module such as CD. A fork or plugins are unnecessary.
 254,3,multiple_choice,exam,,"Commit to production, described end to end:",A script|User login|A pipeline,2,,,"A pipeline covers the whole route. A script is one action, and a login grants access."
-255,4,multiple_choice,exam,,Which unit holds your test steps?,Stage|Connector|Selector,0,,,A stage groups steps such as tests; a connector or selector holds no steps.
+255,6,multiple_choice,exam,,Which unit holds your test steps?,Stage|Connector|Selector,0,,,A stage groups steps such as tests; a connector or selector holds no steps.
 256,4,true_false,exam,,A failing step can fail its stage.,,true,,,"Steps make up a stage, so one failure can stop it."
-257,5,multiple_choice,exam,,Harness must reach a private database via:,Webhook|Trigger|Delegate,2,,,A Delegate inside the private network reaches the database; a webhook or trigger cannot.
+257,23,multiple_choice,exam,,Harness must reach a private database via:,Webhook|Trigger|Delegate,2,,,A Delegate inside the private network reaches the database; a webhook or trigger cannot.
 258,5,true_false,exam,,SaaS upgrades are the customer's job.,,false,,,With SaaS the provider hosts and upgrades the software.
-259,6,multiple_choice,exam,,Prod tasks must use the prod Delegate. Use:,Trigger|Selector|Overlay,1,,,A selector routes tasks by tag; a trigger or overlay does not choose a Delegate.
+259,21,multiple_choice,exam,,Prod tasks must use the prod Delegate. Use:,Trigger|Selector|Overlay,1,,,A selector routes tasks by tag; a trigger or overlay does not choose a Delegate.
 260,7,multiple_choice,exam,,Your GitHub token expires. Update one:,Stage|Pipeline|Connector,2,,,"The connector holds GitHub access, so one change fixes all. No stage or pipeline needs editing."
 261,8,multiple_choice,exam,,A script needs a password. Pass:,Secret reference|Plaintext password|Base64 copy,0,,,Reference the secret by name. A plaintext password and base64 both expose it.
 262,20,true_false,exam,,A token in a private repository is safe.,,false,,,"Anyone with access, including to history, can read it."
-263,9,multiple_choice,exam,,"After CI compiles your app, you get:",Trigger rule|Delegate tag|Build artifact,2,,,"CI compiles and packages code into a build artifact, not a trigger rule or Delegate tag."
+263,11,multiple_choice,exam,,"After CI compiles your app, you get:",Trigger rule|Delegate tag|Build artifact,2,,,"CI compiles and packages code into a build artifact, not a trigger rule or Delegate tag."
 264,10,multiple_choice,exam,,A small team wants zero build servers:,Harness Cloud|Local runner|Own Kubernetes,0,,,Harness Cloud provides the VMs. A local runner or own Kubernetes means upkeep.
 265,11,multiple_choice,exam,,Run tests nightly. What sets the time?,Connector|Trigger|Selector,1,,,A scheduled trigger sets when tests run; a connector or selector does not.
 266,12,multiple_choice,exam,,You changed one file. Which tests run?,Oldest ones|Previously failed|Affected ones,2,,,"Test Intelligence picks affected tests, not the oldest or previously failed ones."
@@ -274,11 +274,11 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 273,17,multiple_choice,exam,,A manager must say yes before production.,Approval step|Scheduled trigger|Cache step,0,,,An approval step waits for a person. A scheduled trigger and a cache step do not.
 274,18,multiple_choice,exam,,Errors spike after release. First fix:,Retraining|Rollback|Renaming,1,,,Rollback restores the previous good version. Retraining and renaming fix nothing live.
 275,19,multiple_choice,exam,,Which step compares live errors to baseline?,Hashing|Compiling|Verification,2,,,Verification compares metrics. Hashing and compiling check no live behaviour.
-276,20,multiple_choice,exam,,Forty pipelines repeat one stage. Create:,Template|Input Set|Overlay,0,,,A template defines the stage once; an Input Set or overlay only holds input values.
+276,21,multiple_choice,exam,,Forty pipelines repeat one stage. Create:,Template|Input Set|Overlay,0,,,A template defines the stage once; an Input Set or overlay only holds input values.
 277,21,multiple_choice,exam,,Retyping the same ten fields? Save:,Template|Input Set|Secret,1,,,"An Input Set saves values. A Template saves structure, and a Secret saves sensitive data."
 278,22,multiple_choice,exam,,Image tag must change each run. Use:,Fixed text|Approval|Expression,2,,,"An expression resolves at runtime. Fixed text never changes, and an Approval only pauses."
 279,23,multiple_choice,exam,,Deploy when a new image appears:,Artifact trigger|Scheduled trigger|Manual run,0,,,An artifact trigger reacts to new versions. Cron waits for a time; manual needs you.
-280,24,multiple_choice,exam,,Which engine checks Harness governance rules?,Argo CD|Open Policy Agent|Backstage,1,,,"Open Policy Agent checks them. Argo CD powers GitOps, and Backstage underpins the developer portal."
+280,24,multiple_choice,exam,,Which engine enforces Harness governance?,Argo CD|OPA|Backstage,1,,,"Open Policy Agent checks them. Argo CD powers GitOps, and Backstage underpins the developer portal."
 281,25,multiple_choice,exam,,"Ship now, reveal to users later:",Blue-green|Approval|Feature flag,2,,,A feature flag hides it until ready. Blue-green and Approval steps control deployment.
 282,26,multiple_choice,exam,,You want one list of security findings:,STO|OPA|FME,0,,,"STO combines scanner results. OPA checks policies, and FME handles feature flags."
 283,27,multiple_choice,exam,,Deleting a pod on purpose is a:,Rollback|Chaos experiment|Load test,1,,,A chaos experiment injects failure. Rollback restores versions; a load test adds traffic.
