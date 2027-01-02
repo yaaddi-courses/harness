@@ -94,14 +94,14 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 93,14,true_false,preview,92,A Service defines what gets deployed.,,true,,,"Environment defines where, and Infrastructure Definition defines the exact target."
 94,14,true_false,exercise,92,An Environment can represent staging or prod.,,true,,,Environments group deploy targets logically.
 95,14,multiple_choice,exercise,92,An Infrastructure Definition specifies the:,App version|Team member|Target cluster/VM,2,,,"It names the target cluster or VM. The app version comes from the Service, not from a team member."
-96,14,match_pairs,exercise,92,Match CD concept to its role.,Service↔what|Environment↔where|Infrastructure Definition↔exact target,,,,"Services define *what* is deployed, Environments specify *where* it should run in your lifecycle, and Infrastructure Definitions pinpoint the exact physical or logical deployment *target*."
+96,14,match_pairs,exercise,92,🔗,Service↔what|Environment↔where|Infrastructure Definition↔exact target,,,,"Services define *what* is deployed, Environments specify *where* it should run in your lifecycle, and Infrastructure Definitions pinpoint the exact physical or logical deployment *target*."
 97,14,select_blank,exercise,92,An Environment serving real users is ___.,production|staging|a Delegate,0,,,"A production Environment serves real users. Staging is for pre-release testing, and a Delegate runs pipeline tasks."
 98,14,multiple_choice,exercise,92,Reusing one Service across environments is:,Forbidden|Deprecated|Common,2,,,It is common: one Service deploys to many Environments. It is neither forbidden nor deprecated.
 99,15,multiple_choice,main,,Testing a new version on some traffic is:,Canary|Rolling|Blue-green,0,,,"Canary tries some traffic first. Rolling swaps instances gradually, and blue-green switches all traffic at once."
 100,15,true_false,preview,99,A canary release sends new code to some traffic.,,true,,,Rolling replaces instances gradually; blue-green switches all traffic at once.
 101,15,true_false,exercise,99,Blue-green keeps two full environments running.,,true,,,"Old (blue) and new (green), switching traffic between them."
 102,15,multiple_choice,exercise,99,Gradually replacing instances one by one is:,Rolling|Canary|Blue-green,0,,,Rolling replaces instances in batches. Canary tests a traffic slice; blue-green keeps two environments.
-103,15,match_pairs,exercise,99,Match strategy to its approach.,Rolling↔gradual replace|Canary↔small slice first|Blue-green↔instant switch,,,,"The correct matches are: Rolling↔gradual replace, Canary↔small slice first, and Blue-green↔instant switch."
+103,15,match_pairs,exercise,99,🔗,Rolling↔gradual replace|Canary↔small slice first|Blue-green↔instant switch,,,,"The correct matches are: Rolling↔gradual replace, Canary↔small slice first, and Blue-green↔instant switch."
 104,15,select_blank,exercise,99,Canary deploys reduce ___ from a bad release.,speed|cost|risk,2,,,Canary limits risk. It does not mainly lower speed or cost.
 105,15,multiple_choice,exercise,99,Blue-green's main cost is:,Two environments|Slow reversion|Database deletion,0,,,"It pays for two environments. Switching back gives no slow reversion, and no database deletion is involved."
 106,16,multiple_choice,main,,"In GitOps, the source of truth is:",Live cluster|Git|Team wiki,1,,,"Git holds the desired state. The live cluster is corrected to match it, and a team wiki drifts."
@@ -242,13 +242,13 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 241,5,true_false,exercise,240,With SaaS you install and host the software.,,false,,,The provider hosts it; you just access it over the internet.
 242,5,multiple_choice,exercise,240,Web app hosted by vendor. Which is it?,Self-hosted|Desktop software|SaaS,2,,,Vendor hosting makes it SaaS. Self-hosted and desktop software run on your side.
 243,35,true_false,preview,244,A Delegate selector is a routing tag.,,true,,,A selector is a tag that routes a task to a Delegate.
-244,35,match_pairs,main,,Match each term to its meaning.,selector↔Delegate routing tag|HashiCorp Vault↔Third-party secret store|Harness Cloud (CI Cloud)↔Managed build machines|cron trigger↔Scheduled pipeline run,,,,Each term is paired with its plain-language meaning.
-245,35,match_pairs,exercise,244,Pair every term with its gloss.,Test Intelligence↔Runs affected tests|Cache Intelligence↔Reuses dependencies|Infrastructure Definition↔Exact deploy target|canary↔Small slice first,,,,Each term is paired with its plain-language meaning.
-246,35,match_pairs,exercise,244,Which meaning fits each term?,rolling↔Gradual replacement|GitOps↔Git as truth|health check↔Is it working?|Continuous Verification↔Watches live metrics,,,,Each term is paired with its plain-language meaning.
-247,35,match_pairs,exercise,244,Connect the terms to what they mean.,Input Set↔Saved input values|overlay↔Combined Input Sets|expression↔Runtime placeholder|webhook↔Automatic HTTP notification,,,,Each term is paired with its plain-language meaning.
-248,35,match_pairs,exercise,244,Match the terms and meanings.,"governance↔Automatic rule checks|OPA↔Open Policy Agent|Policy as Code↔Rules written down|Resilience Testing↔Chaos Engineering, Load & Disaster Recovery",,,,Each term is paired with its plain-language meaning.
-249,35,match_pairs,exercise,244,Link every term to its idea.,pod↔Smallest Kubernetes unit|golden path↔Approved template|DORA metrics↔Four delivery measures|cycle time↔Start to finish,,,,Each term is paired with its plain-language meaning.
-250,35,match_pairs,exercise,244,What does each term mean?,Harness Open Source↔Free self-hosted core|RBAC↔Role-based permissions|execution view↔Live pipeline screen|SaaS↔Vendor-hosted software,,,,Each term is paired with its plain-language meaning.
+244,35,match_pairs,main,,🔗,selector↔Delegate routing tag|HashiCorp Vault↔Third-party secret store|Harness Cloud (CI Cloud)↔Managed build machines|cron trigger↔Scheduled pipeline run,,,,Each term is paired with its plain-language meaning.
+245,35,match_pairs,exercise,244,🔗,Test Intelligence↔Runs affected tests|Cache Intelligence↔Reuses dependencies|Infrastructure Definition↔Exact deploy target|canary↔Small slice first,,,,Each term is paired with its plain-language meaning.
+246,35,match_pairs,exercise,244,🔗,rolling↔Gradual replacement|GitOps↔Git as truth|health check↔Is it working?|Continuous Verification↔Watches live metrics,,,,Each term is paired with its plain-language meaning.
+247,35,match_pairs,exercise,244,🔗,Input Set↔Saved input values|overlay↔Combined Input Sets|expression↔Runtime placeholder|webhook↔Automatic HTTP notification,,,,Each term is paired with its plain-language meaning.
+248,35,match_pairs,exercise,244,🔗,"governance↔Automatic rule checks|OPA↔Open Policy Agent|Policy as Code↔Rules written down|Resilience Testing↔Chaos Engineering, Load & Disaster Recovery",,,,Each term is paired with its plain-language meaning.
+249,35,match_pairs,exercise,244,🔗,pod↔Smallest Kubernetes unit|golden path↔Approved template|DORA metrics↔Four delivery measures|cycle time↔Start to finish,,,,Each term is paired with its plain-language meaning.
+250,35,match_pairs,exercise,244,🔗,Harness Open Source↔Free self-hosted core|RBAC↔Role-based permissions|execution view↔Live pipeline screen|SaaS↔Vendor-hosted software,,,,Each term is paired with its plain-language meaning.
 251,35,true_false,exercise,244,selector means third-party secret store.,,false,,,No: selector means delegate routing tag.
 252,1,multiple_choice,exam,,Harness builds and ships code. Which type?,CI/CD platform|Code editor|Issue tracker,0,,,A CI/CD platform builds and ships. A code editor and issue tracker do neither.
 253,2,multiple_choice,exam,,Need just deployments? Harness lets you adopt:,Private fork|One module|Plugins,1,,,Adopt one module such as CD. A fork or plugins are unnecessary.
@@ -305,22 +305,22 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 304,30,multi_select,exercise,204,Which are DORA metrics?,Lead time|Deployment frequency|Fail rate|Test count,0|1|2,,,"DORA tracks five: these three, failed deployment recovery time, and deployment rework rate."
 305,30,multiple_choice,exercise,204,DORA's newest metric is deployment ___ rate.,approval|cache|rework,2,,,"The fifth is deployment rework rate, not an approval rate or a cache rate."
 306,11,true_false,preview,307,Connectors use stored secrets.,,true,,,"Connectors, secrets, Delegates and selectors work together."
-307,11,match_pairs,main,,Match each earlier idea.,Connector↔Tool login|Selector↔Routing tag|Secret↔Encrypted value|Delegate↔Network worker,,,,"Delegates, connectors, selectors and secrets link Harness to your tools."
-308,11,match_pairs,exercise,307,Match these build ideas.,Artifact↔Build output|Registry↔Image store|Trigger↔Run starter|IDs↔Fixed names,,,,"Artifacts, registries, triggers and IDs appear throughout CI."
+307,11,match_pairs,main,,🔗,Connector↔Tool login|Selector↔Routing tag|Secret↔Encrypted value|Delegate↔Network worker,,,,"Delegates, connectors, selectors and secrets link Harness to your tools."
+308,11,match_pairs,exercise,307,🔗,Artifact↔Build output|Registry↔Image store|Trigger↔Run starter|IDs↔Fixed names,,,,"Artifacts, registries, triggers and IDs appear throughout CI."
 309,11,multiple_choice,exercise,307,Builds need a matching OS and:,Machine size|Screen size|Team size,0,,,You pick an OS and machine size. Screen size and team size do not matter.
 310,23,true_false,preview,311,A rollback returns to a previous version.,,true,,,Rollback restores the last known-good version.
-311,23,match_pairs,main,,Match each deployment idea.,Infrastructure Definitions↔Exact targets|Rollback↔Previous version|Cluster↔Machine group|Expressions↔Runtime values,,,,"Infrastructure Definitions, rollback, clusters and expressions all shape a deploy."
-312,23,match_pairs,exercise,311,Match these delivery ideas.,Canary↔Traffic slice|GitOps↔Git truth|Secret↔Encrypted value|Selector↔Routing tag,,,,"Canaries, GitOps, secrets and selectors all reduce risk."
+311,23,match_pairs,main,,🔗,Infrastructure Definitions↔Exact targets|Rollback↔Previous version|Cluster↔Machine group|Expressions↔Runtime values,,,,"Infrastructure Definitions, rollback, clusters and expressions all shape a deploy."
+312,23,match_pairs,exercise,311,🔗,Canary↔Traffic slice|GitOps↔Git truth|Secret↔Encrypted value|Selector↔Routing tag,,,,"Canaries, GitOps, secrets and selectors all reduce risk."
 313,23,multiple_choice,exercise,311,Connectors and selectors help a deploy reach:,The backlog|The target|The schedule,1,,,"Connectors and selectors authenticate and route deploys to the target, not the backlog or the schedule."
-314,35,match_pairs,exercise,244,Link each tooling idea.,toolchain↔Linked tools|DevOps↔Shared ownership|IaCM↔Infrastructure code|Worker Agents↔AI pipeline helpers,,,,These terms come from earlier decks.
-315,35,match_pairs,exercise,244,Match these code terms.,container↔Isolated package|repository↔Project files|GitHub↔Code host|API↔Program interface,,,,These terms come from earlier decks.
-316,35,match_pairs,exercise,244,Which meaning goes with each?,PR↔Merge proposal|VM↔Software computer|feature flag↔Runtime switch|repo↔Short for repository,,,,These terms come from earlier decks.
-317,35,match_pairs,exercise,244,Pair each change word.,reconciles↔Corrects differences|drift↔Unplanned difference|rollbacks↔Version restores|baseline↔Normal behaviour,,,,These terms come from earlier decks.
-318,35,match_pairs,exercise,244,Connect each pipeline word.,overlays↔Combined inputs|variables↔Named placeholders|expressions↔Runtime lookups|policies↔Checkable rules,,,,These terms come from earlier decks.
-319,35,match_pairs,exercise,244,Match the security words.,SAST↔Code scan|DAST↔Running-app scan|vulnerability↔Exploitable weakness|UI↔User screens,,,,These terms come from earlier decks.
-320,35,match_pairs,exercise,244,Match the resilience words.,load testing↔Heavy traffic|latency↔Response delay|chaos experiment↔Planned failure|idle↔Unused capacity,,,,These terms come from earlier decks.
-321,35,match_pairs,exercise,244,Pair each platform name.,AWS↔Amazon cloud|IDP↔Developer portal|golden-path↔Recommended route|AI DLC Insights↔Delivery measures,,,,These terms come from earlier decks.
-322,35,match_pairs,exercise,244,Match the open-source names.,Gitness↔Earlier name|Drone↔Older CI tool|Gitspaces↔Ready environments|SCM↔Code history,,,,These terms come from earlier decks.
-323,35,match_pairs,exercise,244,Match the scope words.,Account↔Top level|Organization↔Project group|Project↔Team space|Slack↔Team chat,,,,These terms come from earlier decks.
-324,35,match_pairs,exercise,244,Link these mixed terms.,HTTP↔Web protocol|clusters↔Machine groups|SEI↔Former name|static analysis↔Reads code,,,,These terms come from earlier decks.
-325,35,match_pairs,exercise,244,Pair these last terms.,dynamic testing↔Runs code|load test↔Traffic run|flag↔On/off switch|Delegates↔Network workers,,,,These terms come from earlier decks.
+314,35,match_pairs,exercise,244,🔗,toolchain↔Linked tools|DevOps↔Shared ownership|IaCM↔Infrastructure code|Worker Agents↔AI pipeline helpers,,,,These terms come from earlier decks.
+315,35,match_pairs,exercise,244,🔗,container↔Isolated package|repository↔Project files|GitHub↔Code host|API↔Program interface,,,,These terms come from earlier decks.
+316,35,match_pairs,exercise,244,🔗,PR↔Merge proposal|VM↔Software computer|feature flag↔Runtime switch|repo↔Short for repository,,,,These terms come from earlier decks.
+317,35,match_pairs,exercise,244,🔗,reconciles↔Corrects differences|drift↔Unplanned difference|rollbacks↔Version restores|baseline↔Normal behaviour,,,,These terms come from earlier decks.
+318,35,match_pairs,exercise,244,🔗,overlays↔Combined inputs|variables↔Named placeholders|expressions↔Runtime lookups|policies↔Checkable rules,,,,These terms come from earlier decks.
+319,35,match_pairs,exercise,244,🔗,SAST↔Code scan|DAST↔Running-app scan|vulnerability↔Exploitable weakness|UI↔User screens,,,,These terms come from earlier decks.
+320,35,match_pairs,exercise,244,🔗,load testing↔Heavy traffic|latency↔Response delay|chaos experiment↔Planned failure|idle↔Unused capacity,,,,These terms come from earlier decks.
+321,35,match_pairs,exercise,244,🔗,AWS↔Amazon cloud|IDP↔Developer portal|golden-path↔Recommended route|AI DLC Insights↔Delivery measures,,,,These terms come from earlier decks.
+322,35,match_pairs,exercise,244,🔗,Gitness↔Earlier name|Drone↔Older CI tool|Gitspaces↔Ready environments|SCM↔Code history,,,,These terms come from earlier decks.
+323,35,match_pairs,exercise,244,🔗,Account↔Top level|Organization↔Project group|Project↔Team space|Slack↔Team chat,,,,These terms come from earlier decks.
+324,35,match_pairs,exercise,244,🔗,HTTP↔Web protocol|clusters↔Machine groups|SEI↔Former name|static analysis↔Reads code,,,,These terms come from earlier decks.
+325,35,match_pairs,exercise,244,🔗,dynamic testing↔Runs code|load test↔Traffic run|flag↔On/off switch|Delegates↔Network workers,,,,These terms come from earlier decks.

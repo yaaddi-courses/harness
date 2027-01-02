@@ -4,7 +4,7 @@
   "description": "The unified CI/CD platform — pipelines, delegates, deployment strategies, and the modules that go beyond just shipping code.",
   "image": "cover.png",
   "file": "harness.zip",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "tags": [
     "cicd",
     "harness",
@@ -67,6 +67,11 @@
       "version": "1.2.2",
       "date": "2026-12-27",
       "notes": "Clearer wording and formatting in cards and articles."
+    },
+    {
+      "version": "1.2.3",
+      "date": "2027-01-02",
+      "notes": "Clearer picture symbols on matching, sorting, ordering and listening questions."
     }
   ],
   "toc": [
